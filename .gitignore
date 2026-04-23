@@ -1,0 +1,33 @@
+scratch/
+svls/
+.github/
+.codex/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Distribution / build
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Pixi / conda
+.pixi
+pixi.lock
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+tests-output/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Linters
+.ruff_cache/

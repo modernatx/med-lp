@@ -1,0 +1,13 @@
+<TITLE>AGADIR_optionfile;
+<Temperature>298.;
+<pH>7.5;
+<IonStrength>0.150;
+<TfeConc>0.;
+<Stability>0.;
+<Concentration>1.;
+<Nterm>#;
+<Cterm>#;
+
+<tango_window>true;
+
+<tango_residue>true;

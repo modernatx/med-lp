@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "medlp"
+version = "0.1.0"
+description = "Medicine-Likeness Profiler — antibody developability scoring pipeline"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+authors = [
+    { name = "Farbod Mahmoudinobar", email = "fmahmoudinobar@modernatx.com" },
+]
+keywords = ["antibody", "developability", "medicine-likeness", "bioinformatics"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "typer>=0.9",
+    "rich>=13.0",
+    "biopython>=1.81",
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "matplotlib>=3.7",
+    "freesasa>=2.2",
+    "anarci>=2021.2.4",
+    "propka>=3.4",
+]
+
+[project.optional-dependencies]
+structure = [
+    "ImmuneBuilder>=1.0",
+    "torch>=2.0",
+]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.3",
+    "pytest-cov>=4.0",
+]
+
+[project.scripts]
+medlp = "medlp.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/medlp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "medlp/data"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/medlp",
+    "/data",
+    "/README.md",
+    "/tests",
+]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

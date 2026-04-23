@@ -1,0 +1,60 @@
+[workspace]
+name = "pixi-medlp"
+version = "0.1.0"
+description = "Medicine-Likeness Profiler — antibody developability scoring pipeline"
+channels = ["conda-forge", "bioconda"]
+platforms = ["linux-64", "osx-64", "osx-arm64"]
+
+[dependencies]
+python = ">=3.12,<3.13"
+setuptools = ">=68,<71"    # <71 required: 71+ drops pkg_resources top-level module (needed by netmhcii)
+igblast = ">=1.22"
+hmmer = ">=3.3"            # required by ANARCI for HMM-based numbering
+muscle = ">=3.8"           # optional: multiple sequence alignment
+
+[pypi-dependencies]
+medlp = { path = ".", editable = true }
+
+[feature.structure.dependencies]
+pytorch-cpu = ">=2.0"
+openmm = ">=8.0"           # required by ImmuneBuilder for structure refinement
+pdbfixer = ">=1.9"         # required by ImmuneBuilder for PDB fixing
+
+[feature.structure.pypi-dependencies]
+ImmuneBuilder = ">=1.0"
+propka = ">=3.4"
+
+[feature.cuda]
+channels = ["pytorch", "nvidia", "conda-forge", "bioconda"]
+platforms = ["linux-64"]
+
+[feature.cuda.dependencies]
+pytorch-cuda = "11.8.*"
+pytorch = ">=2.0"
+openmm = ">=8.0"
+pdbfixer = ">=1.9"
+
+[feature.cuda.pypi-dependencies]
+ImmuneBuilder = ">=1.0"
+propka = ">=3.4"
+
+[feature.dev.pypi-dependencies]
+pytest = ">=7.0"
+ruff = ">=0.3"
+pytest-cov = ">=4.0"
+
+[environments]
+default   = { features = ["structure", "dev"], solve-group = "cpu" }
+medlp-cuda = { features = ["cuda", "dev"] }
+
+[tasks]
+test = "pytest tests/ -v"
+test-integration = "pytest tests/test_integration.py -v -s"
+lint = "ruff check src/"
+format = "ruff format src/"
+check = "medlp check"
+run = "medlp run"
+# Download ImmuneBuilder model weights (~674 MB) from Zenodo.
+# Run this once after `pixi install` on machines with internet access.
+# On air-gapped nodes, copy the trained_model/ files from another installation instead.
+download-weights = "python -c \"from ImmuneBuilder import ABodyBuilder2; print('Downloading ImmuneBuilder weights...'); ABodyBuilder2(); print('Done.')\""
